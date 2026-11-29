@@ -59,7 +59,7 @@ final class Storefront
     public static function printNotice(): void
     {
         global $product;
-        echo self::notice($product); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts in notice().
+        echo self::notice($product); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts and filtered through wp_kses_post() in notice().
     }
 
     /**
@@ -116,7 +116,7 @@ final class Storefront
          * @param \WC_Product      $product     The discontinued product.
          * @param \WC_Product|null $replacement The replacement shown, or null when there is none.
          */
-        $html = (string) apply_filters('sunsetvane/notice_html', $html, $product, $replacement);
+        $html = wp_kses_post((string) apply_filters('sunsetvane/notice_html', $html, $product, $replacement));
         return '<div class="woocommerce-info sunsetvane-notice" role="status">' . $html . '</div>';
     }
 
