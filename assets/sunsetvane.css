@@ -1,0 +1,20 @@
+/* Discontinued notice on the product page, in place of the add-to-cart form. */
+.sunsetvane-notice {
+	--sunsetvane-gap: clamp(0.25rem, 0.5vw, 0.5rem);
+	display: grid;
+	gap: var(--sunsetvane-gap);
+	margin-block: 1rem 1.5rem;
+}
+
+.sunsetvane-notice p {
+	margin: 0;
+}
+
+.sunsetvane-notice__title {
+	font-weight: 600;
+}
+
+.sunsetvane-notice__next a {
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}

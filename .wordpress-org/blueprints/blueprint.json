@@ -1,0 +1,36 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Sunsetvane - Discontinued Products for WooCommerce, Live Preview",
+    "author": "WPPoland"
+  },
+  "landingPage": "/product/brass-desk-lamp-2023/",
+  "preferredVersions": {
+    "php": "8.2",
+    "wp": "latest"
+  },
+  "login": true,
+  "steps": [
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "woocommerce"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "permalink_structure": "/%postname%/",
+        "woocommerce_coming_soon": "no"
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php';\ndelete_transient('_wc_activation_redirect');\nupdate_option('woocommerce_onboarding_profile', array('skipped'=>true, 'completed'=>true));\nif (class_exists('WC_Product_Simple') && ! wc_get_product_id_by_sku('LAMP-BRASS-23')) {\n  $new = new WC_Product_Simple(); $new->set_name('Brass Desk Lamp 2025'); $new->set_sku('LAMP-BRASS-25'); $new->set_regular_price('95.00'); $new->set_status('publish'); $new->save();\n  $old = new WC_Product_Simple(); $old->set_name('Brass Desk Lamp 2023'); $old->set_sku('LAMP-BRASS-23'); $old->set_regular_price('89.00'); $old->set_status('publish'); $old->save();\n  if (class_exists('Sunsetvane\\\\Admin')) { Sunsetvane\\Admin::apply($old, true); }\n  $old->update_meta_data('_sunsetvane_replacement', (string) $new->get_id()); $old->save();\n}\nflush_rewrite_rules();"
+    }
+  ]
+}
