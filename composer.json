@@ -1,6 +1,6 @@
 {
     "name": "wppoland/sunsetvane",
-    "description": "Find orders in the admin order list by product SKU, phone number in any format and exact order total.",
+    "description": "Mark WooCommerce products as discontinued instead of deleting them.",
     "type": "wordpress-plugin",
     "license": "GPL-2.0-or-later",
     "require": {

@@ -3,7 +3,7 @@
  * Plugin Name:       Sunsetvane - Discontinued Products for WooCommerce
  * Plugin URI:        https://plogins.com/sunsetvane/
  * Description:       Mark a product as discontinued instead of deleting it: it leaves the shop and cannot be bought, while its page, reviews and order history stay.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Requires Plugins:  woocommerce
@@ -26,7 +26,7 @@ namespace Sunsetvane;
 
 defined('ABSPATH') || exit;
 
-const VERSION = '0.1.0';
+const VERSION = '0.1.1';
 
 require_once __DIR__ . '/src/Rules.php';
 require_once __DIR__ . '/src/Storefront.php';

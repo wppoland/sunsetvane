@@ -109,6 +109,14 @@ final class Storefront
             $html .= '<p class="sunsetvane-notice__next">' . esc_html__('Its replacement:', 'sunsetvane') . ' <a href="'
                 . esc_url($replacement->get_permalink()) . '">' . esc_html($replacement->get_name()) . '</a></p>';
         }
+        /**
+         * Filters the inner HTML of the discontinued notice, on classic and block themes alike.
+         *
+         * @param string           $html        Escaped HTML: the title line and, when there is one, the replacement link.
+         * @param \WC_Product      $product     The discontinued product.
+         * @param \WC_Product|null $replacement The replacement shown, or null when there is none.
+         */
+        $html = (string) apply_filters('sunsetvane/notice_html', $html, $product, $replacement);
         return '<div class="woocommerce-info sunsetvane-notice" role="status">' . $html . '</div>';
     }
 
