@@ -4,7 +4,7 @@ Tags: woocommerce, discontinued, product visibility, archive products, seo
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.1.2
+Stable tag: 0.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -83,6 +83,9 @@ Yes, WooCommerce itself removes products that can no longer be bought when the c
 3. The products list with the Discontinued label, filter and bulk action.
 
 == Changelog ==
+
+= 0.1.3 =
+* Packaging: local session notes and agent config are excluded from the plugin zip.
 
 = 0.1.2 =
 * The notice HTML returned by the `sunsetvane/notice_html` filter is passed through wp_kses_post() before output.
