@@ -82,6 +82,12 @@ Yes, WooCommerce itself removes products that can no longer be bought when the c
 2. The Discontinued switch and the replacement product on the Inventory tab.
 3. The products list with the Discontinued label, filter and bulk action.
 
+== Privacy ==
+
+Sunsetvane stores per-product flags (discontinued, prior catalog visibility, replacement product ID) as product meta in your WordPress database; it holds no visitor data, sets no cookies and sends nothing off-site.
+
+Full details: [plogins.com/sunsetvane/privacy/](https://plogins.com/sunsetvane/privacy/)
+
 == Changelog ==
 
 = 0.1.3 =

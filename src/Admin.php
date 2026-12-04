@@ -33,6 +33,7 @@ final class Admin
         add_filter('removable_query_args', [self::class, 'removableArgs']);
         add_action('admin_notices', [self::class, 'bulkNotice']);
         add_filter('plugin_action_links_' . $basename, [self::class, 'actionLinks']);
+        add_action('admin_init', [self::class, 'addPrivacyPolicyContent']);
     }
 
     /** Switches the product on or off and keeps the catalog visibility it had, so switching back restores it. */
@@ -221,5 +222,24 @@ final class Admin
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only list filter, only "yes" or "no" is used.
         $value = isset($_GET[self::FILTER]) ? sanitize_key(wp_unslash($_GET[self::FILTER])) : '';
         return in_array($value, ['yes', 'no'], true) ? $value : '';
+    }
+
+    /**
+     * Adds a pointer to the plugin's privacy notice to the Privacy Policy guide.
+     */
+    public static function addPrivacyPolicyContent(): void
+    {
+        if (! function_exists('wp_add_privacy_policy_content')) {
+            return;
+        }
+
+        wp_add_privacy_policy_content(
+            'Sunsetvane - Discontinued Products for WooCommerce',
+            wp_kses_post(wpautop(sprintf(
+                /* translators: %s: link to the privacy notice */
+                __('What this plugin stores and sends is described at %s.', 'sunsetvane'),
+                '<a href="https://plogins.com/sunsetvane/privacy/">plogins.com/sunsetvane/privacy/</a>',
+            ))),
+        );
     }
 }
