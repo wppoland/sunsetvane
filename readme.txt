@@ -48,6 +48,8 @@ The switch is one product meta value, read from the meta cache WordPress already
 
 On uninstall, every discontinued product gets back the catalog visibility it had and the plugin's meta values are removed. Deactivating without uninstalling leaves discontinued products hidden but purchasable again.
 
+Reporting a security issue: email security@wppoland.com, and under our [coordinated disclosure policy](https://plogins.com/security/) we acknowledge reports within 72 hours, assess within 5 working days, and aim to patch or withdraw a confirmed critical issue within 7 days. Security updates are provided for 5 years from the release of each major version.
+
 == Installation ==
 
 1. Upload the plugin to `/wp-content/plugins/sunsetvane`, or install it from Plugins, Add New.
